@@ -1,68 +1,73 @@
-# Prerequisites
-*.d
+# Build directories
+build/
+build-*/
+cmake-build-*/
+out/
+dist/
 
-# Compiled Object files
-*.slo
-*.lo
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+Makefile
+install_manifest.txt
+
+# C++ artifacts
 *.o
 *.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
+*.lo
 *.la
 *.a
 *.lib
-
-# Executables
+*.so
+*.so.*
+*.dll
+*.dylib
 *.exe
 *.out
 *.app
+*.i*86
+*.x86_64
+*.hex
+*.elf
+*.pdb
+*.idb
+*.ilk
+*.exp
 
-# Build directories
-[Bb]uild/
-[Bb]uild-*/
-cmake-build-*/
+# Precompiled headers / modules
+*.gch
+*.pch
+*.pcm
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+# Debug / profiling
+*.dSYM/
+*.su
+*.gcno
+*.gcda
+*.gcov
+*.prof
+*.profraw
+*.profdata
 
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
+# Editors / IDEs
+.vscode/
+.idea/
+*.vcxproj*
+*.sln
+*.user
+*.userprefs
 
-# vcpkg
-vcpkg_installed/
+# Python
+__pycache__/
+*.pyc
 
-# debug information files
-*.dwo
+# OS files
+.DS_Store
+Thumbs.db
 
-# test output & cache
-Testing/
-.cache/
+src/orka/
+vcpkg/
