@@ -49,20 +49,22 @@ void MainCharacter::create() {
         auto& node = SceneManager::getSceneNode(n).as<ModelSceneNode>();
         auto name = node.getName();
 
-        if (name.starts_with("Leg")) { // Leg
+        if (name.starts_with("Leg")) {
+            // Leg
             int index=0, segment=0;
             char side = 0;
             side = name.at(3);
             index = name.at(4) - '0';
             segment = name.at(6) - '0';
-            if (side == 'L')
+            if (side == 'L') {
                 if (!checkIDEmpty(m_leftLegs[index][segment]))
                     return;
-            m_leftLegs[index][segment] = node.getID();
-            if (side == 'R')
+                m_leftLegs[index][segment] = node.getID();
+            } else if (side == 'R') {
                 if (!checkIDEmpty(m_rightLegs[index][segment]))
                     return;
                 m_rightLegs[index][segment] = node.getID();
+            }
 
         } else if (name.starts_with("Eye")) { // Eye
             if (name.ends_with("L")) {
