@@ -1,0 +1,123 @@
+scene.name : "Spider 8"
+scene.lod.distance : 300, 400, 800
+scene.objects
+    MainBody
+        type : model
+        file : "scenenodes/MainBody.model.whaleml"
+        position : 0.000727, 0.022065, 0
+        rotation : 1, 0, 0, 0
+        scale : 1, 1, 1
+    EyeL
+        type : model
+        file : "scenenodes/EyeL.model.whaleml"
+        position : -0.023743, 0.032065, -0.043188
+        rotation : 0.792598, -0.608182, 0.034606, 0.026554
+        scale : 1, 1, 1
+    EyeR
+        type : model
+        file : "scenenodes/EyeR.model.whaleml"
+        position : 0.023743, 0.032065, -0.043188
+        rotation : 0.792598, -0.608182, -0.034606, -0.026554
+        scale : 1, 1, 1
+    Antenna
+        type : model
+        file : "scenenodes/Antenna.model.whaleml"
+        position : 0.020367, 0.069589, 0.052616
+        rotation : 1, 0, 0, 0
+        scale : 1, 1, 1
+    LegR3S0
+        type : model
+        file : "scenenodes/LegR3S0.model.whaleml"
+        position : 0.059886, 0.002861, 0.043281
+        rotation : 0.92388, 0, 0, -0.382683
+        scale : 1, 1, 1
+    LegR2S0
+        type : model
+        file : "scenenodes/LegR2S0.model.whaleml"
+        position : 0.059886, 0.002861, 0.014427
+        rotation : 0.92388, 0, 0, -0.382683
+        scale : 1, 1, 1
+    LegR1S0
+        type : model
+        file : "scenenodes/LegR1S0.model.whaleml"
+        position : 0.059886, 0.002861, -0.014427
+        rotation : 0.92388, 0, 0, -0.382683
+        scale : 1, 1, 1
+    LegR0S0
+        type : model
+        file : "scenenodes/LegR0S0.model.whaleml"
+        position : 0.059886, 0.002861, -0.043281
+        rotation : 0.92388, 0, 0, -0.382683
+        scale : 1, 1, 1
+    LegL3S0
+        type : model
+        file : "scenenodes/LegL3S0.model.whaleml"
+        position : -0.059886, 0.002861, 0.043281
+        rotation : 0.92388, 0, 0, 0.382683
+        scale : 1, 1, 1
+    LegL2S0
+        type : model
+        file : "scenenodes/LegL2S0.model.whaleml"
+        position : -0.059886, 0.002861, 0.014427
+        rotation : 0.92388, 0, 0, 0.382683
+        scale : 1, 1, 1
+    LegL1S0
+        type : model
+        file : "scenenodes/LegL1S0.model.whaleml"
+        position : -0.059886, 0.002861, -0.014427
+        rotation : 0.92388, 0, 0, 0.382683
+        scale : 1, 1, 1
+    LegL0S0
+        type : model
+        file : "scenenodes/LegL0S0.model.whaleml"
+        position : -0.059886, 0.002861, -0.043281
+        rotation : 0.92388, 0, 0, 0.382683
+        scale : 1, 1, 1
+    LegR3S1
+        type : model
+        file : "scenenodes/LegR3S1.model.whaleml"
+        position : 0.072033, -0.026464, 0.043281
+        rotation : 0.707107, 0, 0, -0.707107
+        scale : 1, 1, 1
+    LegR2S1
+        type : model
+        file : "scenenodes/LegR2S1.model.whaleml"
+        position : 0.072033, -0.026464, 0.014427
+        rotation : 0.707107, 0, 0, -0.707107
+        scale : 1, 1, 1
+    LegR1S1
+        type : model
+        file : "scenenodes/LegR1S1.model.whaleml"
+        position : 0.072033, -0.026464, -0.014427
+        rotation : 0.707107, 0, 0, -0.707107
+        scale : 1, 1, 1
+    LegR0S1
+        type : model
+        file : "scenenodes/LegR0S1.model.whaleml"
+        position : 0.072033, -0.026464, -0.043281
+        rotation : 0.707107, 0, 0, -0.707107
+        scale : 1, 1, 1
+    LegL3S1
+        type : model
+        file : "scenenodes/LegL3S1.model.whaleml"
+        position : -0.072033, -0.026464, 0.043281
+        rotation : 0.707107, 0, 0, -0.707107
+        scale : 1, 1, 1
+    LegL2S1
+        type : model
+        file : "scenenodes/LegL2S1.model.whaleml"
+        position : -0.072033, -0.026464, 0.014427
+        rotation : 0.707107, 0, 0, -0.707107
+        scale : 1, 1, 1
+    LegL1S1
+        type : model
+        file : "scenenodes/LegL1S1.model.whaleml"
+        position : -0.072033, -0.026464, -0.014427
+        rotation : 0.707107, 0, 0, -0.707107
+        scale : 1, 1, 1
+    LegL0S1
+        type : model
+        file : "scenenodes/LegL0S1.model.whaleml"
+        position : -0.072033, -0.026464, -0.043281
+        rotation : 0.707107, 0, 0, -0.707107
+        scale : 1, 1, 1

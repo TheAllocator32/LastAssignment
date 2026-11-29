@@ -1,0 +1,14 @@
+mass : 0.01179
+friction : 0.42
+restitution : 0.02
+collision_shape : capsule
+capsule_radius : 0.017821
+capsule_height : 0.035669
+linear_damping : 0.06
+angular_damping : 0.12
+rolling_friction : 0
+spinning_friction : 0
+ccd : true
+ccd_motion_threshold : 0.017821
+ccd_swept_sphere_radius : 0.014257
+kinematic : false

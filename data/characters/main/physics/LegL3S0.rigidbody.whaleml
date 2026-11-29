@@ -1,0 +1,13 @@
+mass : 0.00541
+friction : 0.47
+restitution : 0.02
+collision_shape : box
+box_size : 0.027157, 0.008486, 0.008486
+linear_damping : 0.06
+angular_damping : 0.12
+rolling_friction : 0
+spinning_friction : 0
+ccd : true
+ccd_motion_threshold : 0.004243
+ccd_swept_sphere_radius : 0.003395
+kinematic : false

@@ -1,0 +1,5 @@
+name : GravelBed
+model.file : "../models/GravelBed.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/GravelBed.rigidbody.whaleml"

@@ -1,0 +1,5 @@
+name : TestGround
+model.file : "../models/TestGround.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/TestGround.rigidbody.whaleml"

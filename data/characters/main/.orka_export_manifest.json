@@ -1,0 +1,11 @@
+{
+  "models": {
+    "models/Antenna.glb": "6584ca2498d37c1d0080b970eb04e51b1b58168e",
+    "models/EyeL.glb": "5ebb8ca4b58f86d65b9190a7f0fab408274c7bbf",
+    "models/LegL3S0.glb": "83cf5baef13dfce66d5b80c1432be49150cf07f6",
+    "models/LegR3S0.glb": "bc8b2f16de9e8c769597e8f91aca623479455d30",
+    "models/LegR3S1.glb": "edf207b74ad5ca7b0cd83dcd9e1fbae911ccb1e6",
+    "models/MainBody.glb": "8130b8cc08143e6a30e0d522c16039acfd21a2e0"
+  },
+  "version": 1
+}

@@ -1,0 +1,5 @@
+name : MainBody
+model.file : "../models/MainBody.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/MainBody.rigidbody.whaleml"

@@ -1,0 +1,5 @@
+name : EyeL
+model.file : "../models/EyeL.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/EyeL.rigidbody.whaleml"

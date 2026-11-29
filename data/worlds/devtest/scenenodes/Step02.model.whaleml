@@ -1,0 +1,5 @@
+name : Step02
+model.file : "../models/Step02.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/Step02.rigidbody.whaleml"

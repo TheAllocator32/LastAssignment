@@ -1,0 +1,12 @@
+mass : 0
+friction : 0.83
+restitution : 0.02
+collision_shape : staticmesh
+linear_damping : 0
+angular_damping : 0
+rolling_friction : 0
+spinning_friction : 0
+ccd : false
+ccd_motion_threshold : 0
+ccd_swept_sphere_radius : 0
+kinematic : false

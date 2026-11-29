@@ -1,0 +1,5 @@
+name : Ramp
+model.file : "../models/Ramp.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/Ramp.rigidbody.whaleml"

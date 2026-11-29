@@ -1,0 +1,5 @@
+name : LegR1S0
+model.file : "../models/LegR3S0.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/LegR1S0.rigidbody.whaleml"

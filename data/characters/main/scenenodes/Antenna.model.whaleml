@@ -1,0 +1,5 @@
+name : Antenna
+model.file : "../models/Antenna.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/Antenna.rigidbody.whaleml"

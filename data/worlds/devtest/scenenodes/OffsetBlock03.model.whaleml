@@ -1,0 +1,5 @@
+name : OffsetBlock03
+model.file : "../models/OffsetBlock03.glb"
+shader.type : toon
+physics.body.type : rigid
+physics.body.settings : "../physics/OffsetBlock03.rigidbody.whaleml"
