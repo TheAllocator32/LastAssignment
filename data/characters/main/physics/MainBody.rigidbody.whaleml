@@ -8,6 +8,8 @@ angular_damping : 0.12
 rolling_friction : 0
 spinning_friction : 0
 ccd : true
-ccd_motion_threshold : 0.022065
-ccd_swept_sphere_radius : 0.017652
+ccd_motion_threshold : 0.005516125
+ccd_swept_sphere_radius : 0.017651600
 kinematic : false
+sleep_threshold_linear : 0.001
+sleep_threshold_angular : 1

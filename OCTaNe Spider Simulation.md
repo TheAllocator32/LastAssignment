@@ -15,8 +15,7 @@ Here I will explain how I thought this to work out and what to expect
 #### Pass 1 - Direction
 This is pretty straightforward
 
-**Input**: *direction, speed*
-
+**Input**: *direction, speed*\
 **Output**: *leftSpeed, rightSpeed*
 
 - From those 2 inputs we calculate the individual leg row speed like this
@@ -26,10 +25,12 @@ This is pretty straightforward
   - right legs => forward - turn
 - But as the vector is world space (simply mapped to controller/keyboard) we do:
 ```cpp
- btVector3 localDirection =
- basis.transpose() * direction;
+btVector3 localDirection = basis.transpose() * direction;
  
-localDirection.normalize();
+if (localDirection.length2() > SIMD_EPSILON)
+    localDirection.normalize();
+else
+    localDirection.setZero();
 
 float forward = localDirection.z();
 float turn    = localDirection.x();
@@ -49,17 +50,14 @@ rightSpeed *= speed / scale;
 Checks the leg positions (and their existence) to check if the spider stands stable or is about to fall over
 - INFO: I will put a hand drawn sheet explaining the concept here.
 
-**Input**: *leg positions and states, rotation*
-
+**Input**: *leg positions and states, rotation\
 **Output**: *stability* (normalized between 0 and 1) representing the relative stability (0 is completely horrible and 1 means perfect stability. Both values will probably never be reached)
 
 #### Pass 3 - Decide movement strategy
 The core is pretty simple, but we will extend it with some edge cases
 
-**Input**: *speed, stability*
-
-**Changes**: *leftSpeed, rightSpeed*
-
+**Input**: *speed, stability \
+**Changes**: *leftSpeed, rightSpeed*\
 **Output**: *movement strategy*
 
 - Usually we have 3 different spider movement strategies:
@@ -78,6 +76,7 @@ The core is pretty simple, but we will extend it with some edge cases
 |  33.3% - 100% |  Tetrapod |
 
 - These thresholds are derived from the assumption that the maximum leg swing speed is twice the body speed at maximum Tetrapod velocity (to prevent laggy leg movement). Under this constraint, the Wave gait can achieve approximately 14.3% of the maximum Tetrapod movement speed.
+- Speed shall be `max(abs(leftSpeed), abs(rightSpeed))`
 - Now we need to check which legs are actually available (and not broken) and then quickly exclude unavailable strategies
 
 |  Strategy |  Required number of legs |
@@ -85,8 +84,6 @@ The core is pretty simple, but we will extend it with some edge cases
 |  Tetrapod |  8 |
 |  Paired |  6 |
 |  Wave |  4 |
-- Those actions make sure, we don't reach the Tetrapod speed on Wave and make the legs spin like in Asterix cartoons.
-
 - After selecting a suitable strategy, we have to adjust the left/rightSpeed because else we get slow speed * slow strategy vs high speed * fast strategy which would make the actual speed scale almost quadratic
 
 | Strategy  | Compensation factor  |
@@ -94,3 +91,4 @@ The core is pretty simple, but we will extend it with some edge cases
 | Tetrapod  | 1  |
 |  Paired |  3 |
 |  Wave |  7 |
+- Those actions make sure, we don't reach the Tetrapod speed on Wave and make the legs spin like in Asterix cartoons.

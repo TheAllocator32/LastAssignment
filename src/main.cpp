@@ -12,13 +12,38 @@
  */
 
 #include <Orka.hpp>
+#include "dynamics/characters/MainCharacter.hpp"
 
 int main(int argc, char* argv[]) {
     (void)argc;
     (void)argv;
     OrkaEngine::init("LastAssignment");
+    // Replace the empty default world before loading any physics bodies.
+    PhysicsEngine::stopPhysicsThread();
+    PhysicsEngine::destroyPhysicsWorld();
+    PhysicsEngine::createPhysicsWorld("data/physics.world.whaleml");
+    PhysicsEngine::startPhysicsThread();
     OrkaEngine::intro();
 
+    Scene& testworld = Scene::create();
+    testworld.loadFile("data/worlds/devtest/world.scene.whaleml");
+    testworld.setPosition(vector3df(0, -1, 0));
+
+    InputHandler::addMouseEventListener([](MouseEvent& e) {
+        if(e.eventType == MET_BUTTON_RIGHT_PRESSED) {
+            MainCharacter test;
+            test.setPath("data/characters/main/main.scene.whaleml");
+            test.create();
+        }
+    });
+
+    OrbitCameraSceneNode& cam = OrbitCameraSceneNode::create();
+    cam.setOrbitPoint(vector3df(0, -1, 0));
+    cam.setOrbitDistance(0.1);
+    cam.setOrbitHeight(0.3);
+    cam.setOrbitSpeed(0.4);
+
+    PhysicsEngine::setSimulationSpeed(480);
 
     HardwareJudger::printToTerminal();
 

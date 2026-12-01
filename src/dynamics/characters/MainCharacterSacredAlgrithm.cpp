@@ -127,6 +127,20 @@ void MainCharacter::create() {
             }
         }
     }
+
+    // Standing test: the imported pose is zero for each joint. Limited motor
+    // torque lets the legs yield under load while trying to hold that pose.
+    constexpr float hipHoldingTorque = 0.4f;
+    constexpr float kneeHoldingTorque = 0.2f;
+    for (const auto& [name, joint] : m_joints) {
+        if (name.starts_with("MainBody.")) {
+            PhysicsEngine::setJointLimits(joint, -25.0f, 25.0f);
+            PhysicsEngine::setJointTarget(joint, vector3df(0.0f), hipHoldingTorque);
+        } else {
+            PhysicsEngine::setJointLimits(joint, -35.0f, 35.0f);
+            PhysicsEngine::setJointTarget(joint, 0.0f, kneeHoldingTorque);
+        }
+    }
 }
 
 void MainCharacter::simulate() {
