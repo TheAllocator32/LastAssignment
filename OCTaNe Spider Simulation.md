@@ -1,7 +1,7 @@
 ## OCTaNe
 *Octopod Contact-based Terrain-adaptive Navigation engine*
 
-<img src="images/OCTaNeLogo.png" alt="OCTaNe Logo" width="40%">
+<img src="images/OCTaNeLogo.png" alt="OCTaNe Logo" width="50%">
 
 **Revision 0.1 beta**
 
@@ -15,8 +15,9 @@ Here I will explain how I thought this to work out and what to expect
 #### Pass 1 - Direction
 This is pretty straightforward
 
-Input: direction, speed
-Output: leftSpeed, rightSpeed
+**Input**: *direction, speed*
+
+**Output**: *leftSpeed, rightSpeed*
 
 - From those 2 inputs we calculate the individual leg row speed like this
   - forward = local Z
@@ -48,23 +49,28 @@ rightSpeed *= speed / scale;
 Checks the leg positions (and their existence) to check if the spider stands stable or is about to fall over
 - INFO: I will put a hand drawn sheet explaining the concept here.
 
-Input: leg positions and states, rotation
-Output: stability (normalized between 0 and 1) representing the relative stability (0 is completely horrible and 1 means perfect stability. Both values will probably never be reached)
+**Input**: *leg positions and states, rotation*
+
+**Output**: *stability* (normalized between 0 and 1) representing the relative stability (0 is completely horrible and 1 means perfect stability. Both values will probably never be reached)
 
 #### Pass 3 - Decide movement strategy
 The core is pretty simple, but we will extend it with some edge cases
 
-Input: speed, stability
-Changes: leftSpeed, rightSpeed
-Output: movement strategy
+**Input**: *speed, stability*
+
+**Changes**: *leftSpeed, rightSpeed*
+
+**Output**: *movement strategy*
 
 - Usually we have 3 different spider movement strategies:
+
 |  Strategy |  Legs active |  Legs holding body |  Benefits |
 |---|---|---|---|
 |  Alternating Tetrapod |  4 |  4 |  fast |
 |  Paired/Ripple |  2 |  6 |  sweet spot between speed and stability |
 |  Metachronal Wave |  1 |  7 |  slow, very stable |
 - Now to select a suitable strategy we first have to take the speed into account:
+
 |  Range |  Strategy |
 |---|---|
 |  0% - 14.3% |  Wave |
@@ -73,6 +79,7 @@ Output: movement strategy
 
 - These thresholds are derived from the assumption that the maximum leg swing speed is twice the body speed at maximum Tetrapod velocity (to prevent laggy leg movement). Under this constraint, the Wave gait can achieve approximately 14.3% of the maximum Tetrapod movement speed.
 - Now we need to check which legs are actually available (and not broken) and then quickly exclude unavailable strategies
+
 |  Strategy |  Required number of legs |
 |---|---|
 |  Tetrapod |  8 |
@@ -80,7 +87,8 @@ Output: movement strategy
 |  Wave |  4 |
 - Those actions make sure, we don't reach the Tetrapod speed on Wave and make the legs spin like in Asterix cartoons.
 
-- After selecting a suitable strategy, we have to adjust the left/rightSpeed because else we get *slow speed * slow strategy* vs *high speed * fast strategy* which would make the actual speed scale almost quadratic
+- After selecting a suitable strategy, we have to adjust the left/rightSpeed because else we get slow speed * slow strategy vs high speed * fast strategy which would make the actual speed scale almost quadratic
+
 | Strategy  | Compensation factor  |
 |---|---|
 | Tetrapod  | 1  |
