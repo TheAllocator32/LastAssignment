@@ -5,7 +5,7 @@
 
 **Revision 0.1 beta**
 
-Or in plain english: Terrain-aware spider character controller.
+Or in plain English: Terrain-aware spider character controller.
 Internally also called *SacredAlgorithm™*
 
 is the main character controller for the protagonist in *Last Assignment*
@@ -48,7 +48,7 @@ rightSpeed *= speed / scale;
 
 #### Pass 2 - Stability check
 Checks the leg positions (and their existence) to check if the spider stands stable or is about to fall over
-- INFO: I will put a hand drawn sheet explaining the concept here.
+<img src="images/StabilityPolygonSketch.png" alt="Stability polygon handdrawn sketch" width="100%">
 
 **Input**: *leg positions and states, rotation\
 **Output**: *stability* (normalized between 0 and 1) representing the relative stability (0 is completely horrible and 1 means perfect stability. Both values will probably never be reached)
@@ -62,11 +62,11 @@ The core is pretty simple, but we will extend it with some edge cases
 
 - Usually we have 3 different spider movement strategies:
 
-|  Strategy |  Legs active |  Legs holding body |  Benefits |
-|---|---|---|---|
-|  Alternating Tetrapod |  4 |  4 |  fast |
-|  Paired/Ripple |  2 |  6 |  sweet spot between speed and stability |
-|  Metachronal Wave |  1 |  7 |  slow, very stable |
+| Strategy             | Legs active | Legs holding body | Benefits                               |
+| -------------------- | ----------- | ----------------- | -------------------------------------- |
+| Alternating Tetrapod | 4           | 4                 | fast                                   |
+| Paired/Ripple        | 2           | 6                 | sweet spot between speed and stability |
+| Metachronal Wave     | 1           | 7                 | slow, very stable                      |
 - Now to select a suitable strategy we first have to take the speed into account:
 
 |  Range |  Strategy |

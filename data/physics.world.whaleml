@@ -1,5 +1,5 @@
 gravity : -9.81
-solverIterations : 14
+solverIterations : 48
 splitImpulse : true
 threading.multithreaded_dispatcher : false
 threading.multithreaded_solver : true

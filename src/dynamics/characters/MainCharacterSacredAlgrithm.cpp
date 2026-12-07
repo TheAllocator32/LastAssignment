@@ -1,7 +1,7 @@
 /*
  * File: MainCharacter.cpp
  *
- * Contains the SacredAlgorithm(tm) to control the spider leg movement
+ * Implements the OCTaNe algorithm and more to simulate the main character
  *
  * This file is part of Last Assignment - An athmospheric, physics-driven adventure about a forgotten autonomous physics project
  *
@@ -83,8 +83,25 @@ void MainCharacter::create() {
             m_mainBody = node.getID();
 
         } else { // Cosmetics
-            m_cosmetics.push_back(node.getID());
+            m_cosmetics.push_back({node.getID(), vector3df(0.0f), quaternion(1.0f, 0.0f, 0.0f, 0.0f)});
         }
+    }
+
+    if (SceneManager::sceneNodeExists(m_mainBody)) {
+        const auto& body = SceneManager::getSceneNode(m_mainBody);
+        const auto inverseRotation = glm::conjugate(glm::normalize(body.getRotation()));
+        for (std::size_t i = 0; i < m_eyes.size(); ++i) {
+            if (!SceneManager::sceneNodeExists(m_eyes[i])) continue;
+            const auto& eye = SceneManager::getSceneNode(m_eyes[i]);
+            m_eyesOffsetPosition[i] = inverseRotation * (eye.getPosition() - body.getPosition());
+            m_eyesOffsetRotation[i] = glm::normalize(inverseRotation * eye.getRotation());
+        }
+        for (auto& mount : m_cosmetics) {
+            const auto& cosmetic = SceneManager::getSceneNode(mount.node);
+            mount.offsetPosition = inverseRotation * (cosmetic.getPosition() - body.getPosition());
+            mount.offsetRotation = glm::normalize(inverseRotation * cosmetic.getRotation());
+        }
+        m_eyeOffsetsReady = true;
     }
 
     // Joints
@@ -130,21 +147,51 @@ void MainCharacter::create() {
 
     // Standing test: the imported pose is zero for each joint. Limited motor
     // torque lets the legs yield under load while trying to hold that pose.
-    constexpr float hipHoldingTorque = 0.4f;
-    constexpr float kneeHoldingTorque = 0.2f;
     for (const auto& [name, joint] : m_joints) {
-        if (name.starts_with("MainBody.")) {
-            PhysicsEngine::setJointLimits(joint, -25.0f, 25.0f);
+        const float limit = name.starts_with("MainBody.") ? 25.0f : 35.0f;
+        PhysicsEngine::setJointLimits(joint, -limit, limit);
+    }
+    updateLegMotors();
+}
+
+void MainCharacter::updateLegMotors() {
+    const float hipHoldingTorque = m_ragdoll ? 0.0f : 4.8f;
+    const float kneeHoldingTorque = m_ragdoll ? 0.0f : 2.4f;
+    for (const auto& [name, joint] : m_joints) {
+        if (name.starts_with("MainBody."))
             PhysicsEngine::setJointTarget(joint, vector3df(0.0f), hipHoldingTorque);
-        } else {
-            PhysicsEngine::setJointLimits(joint, -35.0f, 35.0f);
+        else
             PhysicsEngine::setJointTarget(joint, 0.0f, kneeHoldingTorque);
-        }
     }
 }
 
-void MainCharacter::simulate() {
+void MainCharacter::toggleRagdoll() {
+    m_ragdoll = !m_ragdoll;
+    updateLegMotors();
+}
 
+void MainCharacter::teleport(vector3df destination) {
+    SceneManager::getSceneNode(m_mainBody).as<ModelSceneNode>().setPosition(destination); // Wow...
+}
+
+void MainCharacter::simulate() {
+    // Final pass: position the eyes and cosmetics from the chassis pose.
+    if (!m_eyeOffsetsReady || !SceneManager::sceneNodeExists(m_mainBody)) return;
+    const auto& body = SceneManager::getSceneNode(m_mainBody);
+    const auto rotation = glm::normalize(body.getRotation());
+    const auto position = body.getPosition();
+    for (std::size_t i = 0; i < m_eyes.size(); ++i) {
+        if (!SceneManager::sceneNodeExists(m_eyes[i])) continue;
+        auto& eye = SceneManager::getSceneNode(m_eyes[i]);
+        eye.setPosition(position + rotation * m_eyesOffsetPosition[i]);
+        eye.setRotation(rotation * m_eyesOffsetRotation[i]);
+    }
+    for (const auto& mount : m_cosmetics) {
+        if (!SceneManager::sceneNodeExists(mount.node)) continue;
+        auto& cosmetic = SceneManager::getSceneNode(mount.node);
+        cosmetic.setPosition(position + rotation * mount.offsetPosition);
+        cosmetic.setRotation(rotation * mount.offsetRotation);
+    }
 }
 
 void MainCharacter::destroy() {
