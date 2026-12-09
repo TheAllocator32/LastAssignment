@@ -50,13 +50,13 @@ rightSpeed *= speed / scale;
 Checks the leg positions (and their existence) to check if the spider stands stable or is about to fall over
 <img src="images/StabilityPolygonSketch.png" alt="Stability polygon handdrawn sketch" width="100%">
 
-**Input**: *leg positions and states, rotation\
+**Input**: *leg positions and states, rotation*\
 **Output**: *stability* (normalized between 0 and 1) representing the relative stability (0 is completely horrible and 1 means perfect stability. Both values will probably never be reached)
 
 #### Pass 3 - Decide movement strategy
 The core is pretty simple, but we will extend it with some edge cases
 
-**Input**: *speed, stability \
+**Input**: *speed, stability*\
 **Changes**: *leftSpeed, rightSpeed*\
 **Output**: *movement strategy*
 
@@ -66,7 +66,7 @@ The core is pretty simple, but we will extend it with some edge cases
 | -------------------- | ----------- | ----------------- | -------------------------------------- |
 | Alternating Tetrapod | 4           | 4                 | fast                                   |
 | Paired/Ripple        | 2           | 6                 | sweet spot between speed and stability |
-| Metachronal Wave     | 1           | 7                 | slow, very stable                      |
+| Metachronal Wave     | 1            | 7                 | slow, very stable                      |
 - Now to select a suitable strategy we first have to take the speed into account:
 
 |  Range |  Strategy |
@@ -76,7 +76,7 @@ The core is pretty simple, but we will extend it with some edge cases
 |  33.3% - 100% |  Tetrapod |
 
 - These thresholds are derived from the assumption that the maximum leg swing speed is twice the body speed at maximum Tetrapod velocity (to prevent laggy leg movement). Under this constraint, the Wave gait can achieve approximately 14.3% of the maximum Tetrapod movement speed.
-- Speed shall be `max(abs(leftSpeed), abs(rightSpeed))`
+- Speed for the selection shall be `max(abs(leftSpeed), abs(rightSpeed))`
 - Now we need to check which legs are actually available (and not broken) and then quickly exclude unavailable strategies
 
 |  Strategy |  Required number of legs |
@@ -92,3 +92,4 @@ The core is pretty simple, but we will extend it with some edge cases
 |  Paired |  3 |
 |  Wave |  7 |
 - Those actions make sure, we don't reach the Tetrapod speed on Wave and make the legs spin like in Asterix cartoons.
+

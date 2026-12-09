@@ -55,7 +55,7 @@ private:
     std::vector<CosmeticMount> m_cosmetics;
     // Joints sorted per name (e.g. MainBody.LegL0S0)
     std::unordered_map<std::string, Identifier> m_joints;
-    Identifier m_mainBody;
+    public:Identifier m_mainBody;
     Identifier m_sceneID;
     std::string m_path;
 };
